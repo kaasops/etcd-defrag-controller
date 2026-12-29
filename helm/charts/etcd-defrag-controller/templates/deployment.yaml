@@ -43,6 +43,7 @@ spec:
           - "--key=$(ETCD_CERTS_PATH)/admin-$(K8S_NODE_NAME)-key.pem"
           - "--maxfragmented={{ default 40 .Values.maxFragmented }}"
           - "--checkinterval={{ default 10 .Values.checkInterval }}"
+          - "--defragtimeout={{ default 60 .Values.defragTimeout }}"
         volumeMounts:
         - mountPath: /etc/ssl/etcd/ssl
           name: etcd-certs

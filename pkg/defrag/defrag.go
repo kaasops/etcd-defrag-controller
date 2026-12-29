@@ -18,6 +18,7 @@ const (
 type DefragOpts struct {
 	MaxFragmentedPercentage   int
 	FragmentationCheckTimeout time.Duration
+	DefragTimeout             time.Duration
 }
 
 type DefragController struct {
@@ -105,7 +106,9 @@ func (d *DefragController) DefragmentMember(member *etcdserverpb.Member) (*clien
 			klog.Errorf("error closing etcd client for defrag: %v", err)
 		}
 	}()
-	resp, err := cli.Defragment(d.Ctx, member.ClientURLs[0])
+	ctx, cancel := context.WithTimeout(context.Background(), d.DefragOpts.DefragTimeout)
+	defer cancel()
+	resp, err := cli.Defragment(ctx, member.ClientURLs[0])
 
 	if err != nil {
 		return nil, err

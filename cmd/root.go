@@ -22,6 +22,7 @@ var (
 	KeyfileCmd                   string
 	MaxFragmentedPercentageCmd   int
 	FragmentationCheckTimeoutCmd int
+	DefragTimeoutCmd             int
 )
 
 var rootCmd = &cobra.Command{
@@ -47,6 +48,7 @@ func init() {
 	rootCmd.Flags().StringVar(&KeyfileCmd, "key", os.Getenv("ETCD_KEY"), "identify secure client using this TLS key file")
 	rootCmd.Flags().IntVar(&MaxFragmentedPercentageCmd, "maxfragmented", 40, "Maximum fragmented to start defragmentation")
 	rootCmd.Flags().IntVar(&FragmentationCheckTimeoutCmd, "checkinterval", 10, "Fragmentation check interval, hours")
+	rootCmd.Flags().IntVar(&DefragTimeoutCmd, "defragtimeout", 60, "Defragmentation timeout per etcd member, seconds")
 }
 
 func StartController() {
@@ -87,5 +89,6 @@ func GetDefragOpts() *defrag.DefragOpts {
 	return &defrag.DefragOpts{
 		MaxFragmentedPercentage:   MaxFragmentedPercentageCmd,
 		FragmentationCheckTimeout: time.Duration(FragmentationCheckTimeoutCmd) * time.Hour,
+		DefragTimeout:             time.Duration(DefragTimeoutCmd) * time.Second,
 	}
 }
