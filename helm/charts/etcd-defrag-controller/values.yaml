@@ -8,3 +8,6 @@ image:
 
 # Fragmentation percent
 # maxFragmented: 40
+
+# Defragmentation timeout per etcd member in seconds
+# defragTimeout: 60
